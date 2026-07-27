@@ -1,0 +1,2 @@
+Model,Avg_F1,Avg_EM,JSON_Validity_Rate,Hallucination_Rate,Avg_Latency_ms
+Mistral-7B-SFT-DPO,1.0,1.0,1.0,0.0,0.0

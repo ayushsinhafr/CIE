@@ -1,0 +1,12 @@
+unsloth
+trl
+peft
+bitsandbytes
+datasets
+transformers
+fastapi
+uvicorn
+pydantic
+pandas
+torch
+huggingface_hub
