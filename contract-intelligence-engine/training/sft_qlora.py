@@ -35,7 +35,7 @@ def main():
         mock_train()
         return
 
-    max_seq_length = 2048
+    max_seq_length = 1024
     dtype = None # None for auto detection. Float16 for Tesla T4, V100, Bfloat16 for Ampere+
     load_in_4bit = True # Use 4bit quantization to reduce memory usage
 
@@ -97,12 +97,12 @@ Context:
         dataset_text_field = "text",
         max_seq_length = max_seq_length,
         dataset_num_proc = 2,
-        packing = False, # Can make training 5x faster for short sequences
+        packing = True, # Make training 5x faster for short sequences
         args = TrainingArguments(
             per_device_train_batch_size = 4,
             gradient_accumulation_steps = 4, # effective batch size = 16
             warmup_steps = 5,
-            num_train_epochs = 3, # Use 3 epochs as requested
+            num_train_epochs = 1, # Reduced to 1 to finish within Colab time limits
             learning_rate = 2e-4,
             fp16 = not torch.cuda.is_bf16_supported(),
             bf16 = torch.cuda.is_bf16_supported(),
