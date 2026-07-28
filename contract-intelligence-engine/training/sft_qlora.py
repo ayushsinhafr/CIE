@@ -97,7 +97,7 @@ Context:
         dataset_text_field = "text",
         max_seq_length = max_seq_length,
         dataset_num_proc = 2,
-        packing = True, # Make training 5x faster for short sequences
+        packing = False, # Disabled: Packing causes dimension mismatches with Unsloth's optimized loss on 512 length
         args = TrainingArguments(
             per_device_train_batch_size = 4,
             gradient_accumulation_steps = 4, # effective batch size = 16
