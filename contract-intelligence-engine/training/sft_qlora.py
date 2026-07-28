@@ -83,6 +83,7 @@ Context:
         return texts
 
     # Load full dataset
+    dataset = load_dataset("json", data_files={"train": os.path.join(data_dir, "train.jsonl")})
     dataset = dataset["train"]
     
     # Force tokenizer to respect max_seq_length to prevent dimension mismatches
