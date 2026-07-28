@@ -80,11 +80,14 @@ Context:
         for instruction, input, output in zip(instructions, inputs, outputs):
             text = mistral_prompt.format(instruction=instruction, input=input, output=output)
             texts.append(text)
-        return texts
+        return { "formatted_prompt_text" : texts }
 
     # Load full dataset
     dataset = load_dataset("json", data_files={"train": os.path.join(data_dir, "train.jsonl")})
     dataset = dataset["train"]
+    
+    # Completely bypass HF cache by generating a new column name
+    dataset = dataset.map(formatting_prompts_func, batched = True, load_from_cache_file=False)
     
     # Force tokenizer to respect max_seq_length to prevent dimension mismatches
     tokenizer.model_max_length = max_seq_length
@@ -95,7 +98,7 @@ Context:
         model = model,
         tokenizer = tokenizer,
         train_dataset = dataset,
-        formatting_func = formatting_prompts_func,
+        dataset_text_field = "formatted_prompt_text",
         max_seq_length = max_seq_length,
         dataset_num_proc = 2,
         packing = False, # Disabled: Packing causes dimension mismatches with Unsloth's optimized loss on 512 length
