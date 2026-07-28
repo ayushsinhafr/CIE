@@ -80,21 +80,21 @@ Context:
         for instruction, input, output in zip(instructions, inputs, outputs):
             text = mistral_prompt.format(instruction=instruction, input=input, output=output)
             texts.append(text)
-        return { "text" : texts }
+        return texts
 
-    # Load subset to test run
-    dataset = load_dataset("json", data_files={"train": os.path.join(data_dir, "train.jsonl")})
-    
     # Load full dataset
     dataset = dataset["train"]
-    dataset = dataset.map(formatting_prompts_func, batched = True)
+    
+    # Force tokenizer to respect max_seq_length to prevent dimension mismatches
+    tokenizer.model_max_length = max_seq_length
+    tokenizer.padding_side = "right"
 
     print("Setting up SFTTrainer...")
     trainer = SFTTrainer(
         model = model,
         tokenizer = tokenizer,
         train_dataset = dataset,
-        dataset_text_field = "text",
+        formatting_func = formatting_prompts_func,
         max_seq_length = max_seq_length,
         dataset_num_proc = 2,
         packing = False, # Disabled: Packing causes dimension mismatches with Unsloth's optimized loss on 512 length
