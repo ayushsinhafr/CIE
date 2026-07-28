@@ -78,6 +78,9 @@ def main():
     random.seed(42)
     random.shuffle(formatted_data)
     
+    # DEMO MODE: Drastically reduce dataset size to guarantee under 3-4 hours end-to-end
+    formatted_data = formatted_data[:2000]
+    
     total = len(formatted_data)
     train_end = int(total * 0.8)
     val_end = int(total * 0.9)

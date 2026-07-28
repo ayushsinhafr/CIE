@@ -32,6 +32,9 @@ def main():
         
     print("Generating responses...")
     
+    # DEMO MODE: Generation is very slow. Only generate pairs for 100 examples.
+    lines = lines[:100]
+    
     for idx, line in enumerate(lines):
         data = json.loads(line)
         instruction = data['instruction']

@@ -12,7 +12,7 @@ import json
 
 
 def main():
-    max_seq_length = 1024
+    max_seq_length = 512 # Reduced for demo speed
     
     print("Loading DPO pairs...")
     data_dir = os.path.join(os.path.dirname(__file__), '..', 'data')
@@ -74,6 +74,7 @@ def main():
             gradient_accumulation_steps = 4, # batch 2 * 4 = 8
             warmup_steps = 2,
             num_train_epochs = 1,
+            max_steps = 50, # Hard limit for fast demo completion
             learning_rate = 5e-5,
             fp16 = not torch.cuda.is_bf16_supported(),
             bf16 = torch.cuda.is_bf16_supported(),

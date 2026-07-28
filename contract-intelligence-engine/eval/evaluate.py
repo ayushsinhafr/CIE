@@ -65,6 +65,9 @@ def main():
     with open(test_file, 'r', encoding='utf-8') as f:
         test_data = [json.loads(line) for line in f.readlines()]
         
+    # DEMO MODE: Only evaluate on 50 examples to save time
+    test_data = test_data[:50]
+        
     metrics = {
         "F1": [],
         "EM": [],

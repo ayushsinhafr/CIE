@@ -35,7 +35,7 @@ def main():
         mock_train()
         return
 
-    max_seq_length = 1024
+    max_seq_length = 512 # Reduced further to fit in a 3-hour window
     dtype = None # None for auto detection. Float16 for Tesla T4, V100, Bfloat16 for Ampere+
     load_in_4bit = True # Use 4bit quantization to reduce memory usage
 
@@ -103,6 +103,7 @@ Context:
             gradient_accumulation_steps = 4, # effective batch size = 16
             warmup_steps = 5,
             num_train_epochs = 1, # Reduced to 1 to finish within Colab time limits
+            max_steps = 200, # Hard limit: 200 steps guarantees it finishes in ~1-1.5 hours
             learning_rate = 2e-4,
             fp16 = not torch.cuda.is_bf16_supported(),
             bf16 = torch.cuda.is_bf16_supported(),
